@@ -1,0 +1,48 @@
+{
+    "id": 1,
+    "name": "Admin",
+    "email": "admin@pscafe.com",
+    "password": "123",
+    "createdAt": "2026-06-14T23:26:02.000Z",
+    "updatedAt": "2026-06-14T23:26:02.000Z"
+  },
+  {
+    "id": 2,
+    "name": "kim",
+    "email": "kim@pscafe.com",
+    "password": "0987",
+    "createdAt": "2026-06-14T23:28:29.000Z",
+    "updatedAt": "2026-06-14T23:28:29.000Z"
+  }
+
+  [
+  {
+    "id": 1,
+    "name": "casa de jogos",
+    "address": "cacuaco",
+    "phone": "923456243",
+    "ownerId": 1,
+    "createdAt": "2026-06-15T00:33:16.000Z",
+    "updatedAt": "2026-06-15T00:33:16.000Z",
+    "Consoles": [
+      {
+        "id": 2,
+        "name": "PlayStation 3 - Mesa 4",
+        "type": "PS3",
+        "status": "AVAILABLE",
+        "establishmentId": 1,
+        "createdAt": "2026-06-15T22:05:58.000Z",
+        "updatedAt": "2026-06-15T22:05:58.000Z"
+      },
+      {
+        "id": 1,
+        "name": "PlayStation 4 - Mesa 1",
+        "type": "PS4",
+        "status": "AVAILABLE",
+        "establishmentId": 1,
+        "createdAt": "2026-06-15T22:04:41.000Z",
+        "updatedAt": "2026-06-15T22:04:41.000Z"
+      }
+    ]
+  }
+]

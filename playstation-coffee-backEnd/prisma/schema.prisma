@@ -1,0 +1,105 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  password       String
+  role           Role            @default(OWNER)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  establishments Establishment[]
+}
+
+model Establishment {
+  id        Int       @id @default(autoincrement())
+  name      String
+  address   String?
+  phone     String?
+  ownerId   Int
+  owner     User      @relation(fields: [ownerId], references: [id])
+  consoles  Console[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Console {
+  id              Int           @id @default(autoincrement())
+  name            String
+  type            ConsoleType
+  status          ConsoleStatus @default(AVAILABLE)
+  establishmentId Int
+  establishment   Establishment @relation(fields: [establishmentId], references: [id])
+  sessions        Session[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model Session {
+  id          Int           @id @default(autoincrement())
+  consoleId   Int
+  console     Console       @relation(fields: [consoleId], references: [id])
+  customerName String?
+  startTime   DateTime      @default(now())
+  endTime     DateTime?
+  durationMin Int?
+  amountPaid  Decimal       @default(0) @db.Decimal(10, 2)
+  status      SessionStatus @default(ACTIVE)
+  voucher     Voucher?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model Voucher {
+  id        Int           @id @default(autoincrement())
+  code      String        @unique
+  sessionId Int?          @unique
+  session   Session?      @relation(fields: [sessionId], references: [id])
+  minutes   Int
+  price     Decimal       @db.Decimal(10, 2)
+  status    VoucherStatus @default(UNUSED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+enum Role {
+  ADMIN
+  OWNER
+  STAFF
+}
+
+enum ConsoleType {
+  PS3
+  PS4
+  PS5
+}
+
+enum ConsoleStatus {
+  AVAILABLE
+  IN_USE
+  MAINTENANCE
+}
+
+enum SessionStatus {
+  ACTIVE
+  FINISHED
+  CANCELLED
+}
+
+enum VoucherStatus {
+  UNUSED
+  ACTIVE
+  USED
+  EXPIRED
+}
